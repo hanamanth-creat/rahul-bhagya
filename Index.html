@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rahul & Bhagya — Digital Wedding Invitation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            light: '#5A705A',
+                            DEFAULT: '#3B4D3B',
+                            dark: '#283628',
+                            tint: '#EBF0EB'
+                        },
+                        cream: {
+                            light: '#FCFBF8',
+                            DEFAULT: '#F7F3EB',
+                            dark: '#EAE1D0'
+                        },
+                        gold: {
+                            light: '#DFC48C',
+                            DEFAULT: '#C5A059',
+                            dark: '#9E7B36'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'luxury': '0 20px 50px -12px rgba(40, 54, 40, 0.25)',
+                        'crest': '0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.4)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Scrollbar Styling */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #263326;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(197, 160, 89, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(59, 77, 59, 0.4) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
+            font-family: 'Montserrat', sans-serif;
+            color: #3B4D3B;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Mobile Frame Wrapper on Desktop */
+        .app-shell {
+            max-width: 440px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: #F7F3EB;
+            position: relative;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+            overflow-x: hidden;
+        }
+
+        /* Gatefold Doors Animation */
+        .gatefold-overlay {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 50;
+            display: flex;
+            pointer-events: auto;
+            perspective: 1600px;
+            overflow: hidden;
+        }
+
+        .gatefold-overlay.opened {
+            pointer-events: none;
+        }
+
+        .door-panel {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #435743 0%, #364736 50%, #2B392B 100%);
+            position: relative;
+            transition: transform 1.6s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.6s ease 1.1s;
+            overflow: hidden;
+            box-shadow: inset 0 0 40px rgba(18, 26, 18, 0.5);
+        }
+
+        .door-left {
+            transform-origin: left center;
+            border-right: 1.5px solid #C5A059;
+        }
+
+        .door-right {
+            transform-origin: right center;
+            border-left: 1.5px solid #C5A059;
+        }
+
+        /* Gold Vertical Trim & Tassel Line on Doors */
+        .door-left::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 5px;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #DFC48C, #C5A059, #DFC48C, transparent);
+            opacity: 0.7;
+        }
+
+        .door-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 5px;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #DFC48C, #C5A059, #DFC48C, transparent);
+            opacity: 0.7;
+        }
+
+        .gatefold-overlay.opened .door-left {
+            transform: rotateY(-105deg) translateX(-15%);
+            opacity: 0;
+        }
+
+        .gatefold-overlay.opened .door-right {
+            transform: rotateY(105deg) translateX(15%);
+            opacity: 0;
+        }
+
+        /* Center Crest Badge */
+        .crest-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 60;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            cursor: pointer;
+        }
+
+        .crest-container:hover {
+            transform: translate(-50%, -50%) scale(1.04);
+        }
+
+        .crest-container:active {
+            transform: translate(-50%, -50%) scale(0.96);
+        }
+
+        .gatefold-overlay.opened .crest-container {
+            transform: translate(-50%, -50%) scale(1.25);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Gentle Pulse Ring around Tap to Open */
+        @keyframes crestGlow {
+            0%, 100% { filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45)); }
+            50% { filter: drop-shadow(0 12px 28px rgba(197, 160, 89, 0.55)); }
+        }
+
+        .crest-pulse {
+            animation: crestGlow 3s infinite ease-in-out;
+        }
+
+        /* Reveal Fade-Up Animations on Scroll */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scratch Card Canvas Styling */
+        #scratch-canvas {
+            touch-action: none;
+            cursor: grab;
+        }
+        #scratch-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Hide Scrollbar for Carousel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle Paper Texture */
+        .parchment-bg {
+            background-color: #F7F3EB;
+            background-image: radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Main Centered Mobile Container -->
+<div class="app-shell parchment-bg" id="app-shell">
+
+    <!-- Background Wedding MP3 Audio Player (Place "rang-lageya.mp3" in the same folder when hosting) -->
+    <audio id="wedding-song" src="rang-lageya.mp3" loop preload="auto"></audio>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ANIMATED GATEFOLD COVER ("TAP TO OPEN")                            -->
+    <!-- ===================================================================== -->
+    <div id="gatefold-overlay" class="gatefold-overlay" aria-label="Invitation Cover">
+        <!-- Left Sage Botanical Door -->
+        <div class="door-panel door-left">
+            <!-- Embossed Botanical Leaf SVG Pattern -->
+            <svg class="w-full h-full opacity-25" viewBox="0 0 220 800" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <linearGradient id="embossLeafL" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8FA68F" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#1D281D" stop-opacity="0.8"/>
+                    </linearGradient>
+                </defs>
+                <!-- Top Botanical Branch -->
+                <g fill="url(#embossLeafL)" transform="translate(-15, 40) rotate(12)">
+                    <path d="M20,0 Q75,50 40,140 Q15,80 20,0 Z"/>
+                    <path d="M45,30 Q110,45 95,115 Q55,85 45,30 Z"/>
+                    <path d="M10,75 Q65,115 35,195 Q5,140 10,75 Z"/>
+                    <path d="M55,105 Q125,115 110,185 Q65,155 55,105 Z"/>
+                </g>
+                <!-- Middle Botanical Sprig -->
+                <g fill="url(#embossLeafL)" transform="translate(-20, 320) rotate(-8)">
+                    <path d="M15,10 Q85,40 55,135 Q20,85 15,10 Z"/>
+                    <path d="M50,60 Q120,75 100,150 Q60,115 50,60 Z"/>
+                    <path d="M10,120 Q70,155 40,235 Q10,180 10,120 Z"/>
+                </g>
+                <!-- Bottom Botanical Foliage -->
+                <g fill="url(#embossLeafL)" transform="translate(-10, 560) rotate(15)">
+                    <path d="M25,0 Q95,45 60,145 Q25,90 25,0 Z"/>
+                    <path d="M60,55 Q135,70 115,145 Q70,110 60,55 Z"/>
+                    <path d="M15,115 Q80,155 45,240 Q15,185 15,115 Z"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Right Sage Botanical Door -->
+        <div class="door-panel door-right">
+            <svg class="w-full h-full opacity-25" viewBox="0 0 220 800" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <linearGradient id="embossLeafR" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#8FA68F" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#1D281D" stop-opacity="0.8"/>
+                    </linearGradient>
+                </defs>
+                <!-- Mirrored Botanical Foliage -->
+                <g fill="url(#embossLeafR)" transform="translate(235, 60) scale(-1, 1) rotate(10)">
+                    <path d="M20,0 Q75,50 40,140 Q15,80 20,0 Z"/>
+                    <path d="M45,30 Q110,45 95,115 Q55,85 45,30 Z"/>
+                    <path d="M10,75 Q65,115 35,195 Q5,140 10,75 Z"/>
+                </g>
+                <g fill="url(#embossLeafR)" transform="translate(240, 350) scale(-1, 1) rotate(-10)">
+                    <path d="M15,10 Q85,40 55,135 Q20,85 15,10 Z"/>
+                    <path d="M50,60 Q120,75 100,150 Q60,115 50,60 Z"/>
+                    <path d="M10,120 Q70,155 40,235 Q10,180 10,120 Z"/>
+                </g>
+                <g fill="url(#embossLeafR)" transform="translate(230, 580) scale(-1, 1) rotate(14)">
+                    <path d="M25,0 Q95,45 60,145 Q25,90 25,0 Z"/>
+                    <path d="M60,55 Q135,70 115,145 Q70,110 60,55 Z"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Center Ornate Gold-Bordered Crest Badge -->
+        <button id="open-invitation-btn" class="crest-container crest-pulse focus:outline-none" aria-label="Tap to Open Wedding Invitation">
+            <svg width="166" height="214" viewBox="0 0 166 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="goldBorderGrad" x1="0" y1="0" x2="166" y2="214" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#E8D2A0"/>
+                        <stop offset="45%" stop-color="#C5A059"/>
+                        <stop offset="100%" stop-color="#9A7632"/>
+                    </linearGradient>
+                    <linearGradient id="crestCreamFill" x1="83" y1="10" x2="83" y2="204" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FCF9F2"/>
+                        <stop offset="100%" stop-color="#EFE6D5"/>
+                    </linearGradient>
+                </defs>
+                <!-- Outer Scalloped Baroque Crest Shape -->
+                <path d="M83 6C92 6 98 15 107 18C117 21 128 18 135 26C142 34 139 45 144 54C149 63 158 68 158 79C158 90 149 95 149 107C149 119 158 124 158 135C158 146 149 151 144 160C139 169 142 180 135 188C128 196 117 193 107 196C98 199 92 208 83 208C74 208 68 199 59 196C49 193 38 196 31 188C24 180 27 169 22 160C17 151 8 146 8 135C8 124 17 119 17 107C17 95 8 90 8 79C8 68 17 63 22 54C27 45 24 34 31 26C38 18 49 21 59 18C68 15 74 6 83 6Z" fill="url(#crestCreamFill)" stroke="url(#goldBorderGrad)" stroke-width="3.5"/>
+                <!-- Inner Delicate Gold Filigree Border -->
+                <path d="M83 14C90 14 96 22 104 24.5C113 27 122 25 128 31.5C134 38 132 48 136.5 56C141 64 149 69 149 79C149 89 141 94 141 107C141 120 149 125 149 135C149 145 141 150 136.5 158C132 166 134 176 128 182.5C122 189 113 187 104 189.5C96 192 90 200 83 200C76 200 70 192 62 189.5C53 187 44 189 38 182.5C32 176 34 166 29.5 158C25 150 17 145 17 135C17 125 25 120 25 107C25 94 17 89 17 79C17 69 25 64 29.5 56C34 48 32 38 38 31.5C44 25 53 27 62 24.5C70 22 76 14 83 14Z" stroke="#C5A059" stroke-width="1" stroke-dasharray="2 2"/>
+                
+                <!-- Delicate Botanical Crown Motif inside Crest -->
+                <path d="M83 42C80 48 75 51 75 51C75 51 80 52 83 47C86 52 91 51 91 51C91 51 86 48 83 42Z" fill="#C5A059"/>
+                <circle cx="83" cy="37" r="2" fill="#C5A059"/>
+
+                <!-- Monogram Text -->
+                <text id="crest-monogram" x="83" y="84" text-anchor="middle" fill="#3B4D3B" font-family="'Cormorant Garamond', serif" font-size="22" font-weight="600" letter-spacing="2">R &amp; B</text>
+
+                <!-- Divider Line -->
+                <line x1="48" y1="96" x2="118" y2="96" stroke="#C5A059" stroke-width="0.8"/>
+
+                <!-- TAP TO OPEN Text -->
+                <text x="83" y="116" text-anchor="middle" fill="#3B4D3B" font-family="'Montserrat', sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.4">TAP TO OPEN</text>
+
+                <!-- Bottom Botanical Flourish -->
+                <path d="M72 138C77 134 83 142 83 146C83 142 89 134 94 138C90 144 83 152 83 152C83 152 76 144 72 138Z" fill="#5A705A" opacity="0.85"/>
+                <circle cx="83" cy="162" r="1.8" fill="#C5A059"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING CONTROLS: AMBIENT CHIME TOGGLE                               -->
+    <!-- ===================================================================== -->
+    <button id="audio-toggle-btn" class="fixed top-4 right-4 z-40 w-10 h-10 rounded-full bg-cream-light/90 backdrop-blur-md border border-gold/50 shadow-md flex items-center justify-center text-sage hover:bg-cream transition-all" title="Toggle Ambient Chime" aria-label="Toggle Ambient Chime">
+        <!-- Muted Icon (Default until clicked) -->
+        <svg id="icon-sound-off" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+        <!-- Sound On Icon -->
+        <svg id="icon-sound-on" class="w-4 h-4 hidden text-gold-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (DRAPED CURTAINS + COUPLE + STONE COURTYARD FOUNTAIN) -->
+    <!-- ===================================================================== -->
+    <section class="relative w-full overflow-hidden bg-gradient-to-b from-[#EDE4D3] via-[#F7F3EB] to-[#EFE7D6] pt-0 pb-2">
+        
+        <!-- Top Draped Cream Silk Curtains with Gold Tassels (SVG) -->
+        <div class="w-full relative z-10 select-none pointer-events-none">
+            <svg class="w-full h-auto block" viewBox="0 0 440 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="silkLeft" x1="0" y1="0" x2="220" y2="140" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#DFD2BC"/>
+                        <stop offset="35%" stop-color="#F8F3E8"/>
+                        <stop offset="70%" stop-color="#E3D6C0"/>
+                        <stop offset="100%" stop-color="#FAF6EE"/>
+                    </linearGradient>
+                    <linearGradient id="silkRight" x1="440" y1="0" x2="220" y2="140" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#DFD2BC"/>
+                        <stop offset="35%" stop-color="#F8F3E8"/>
+                        <stop offset="70%" stop-color="#E3D6C0"/>
+                        <stop offset="100%" stop-color="#FAF6EE"/>
+                    </linearGradient>
+                    <linearGradient id="goldTrim" x1="0" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#B08A3E"/>
+                        <stop offset="50%" stop-color="#E8CF96"/>
+                        <stop offset="100%" stop-color="#B08A3E"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Left Curtain Drape -->
+                <path d="M0 0H225C205 45 145 92 52 106C25 110 12 135 0 160V0Z" fill="url(#silkLeft)"/>
+                <!-- Silk Fold Shadows Left -->
+                <path d="M35 0C30 42 18 75 0 98" stroke="#CBBBA0" stroke-width="1.5" opacity="0.55"/>
+                <path d="M85 0C72 48 45 82 12 104" stroke="#CBBBA0" stroke-width="1.5" opacity="0.5"/>
+                <path d="M145 0C125 45 85 78 38 98" stroke="#CBBBA0" stroke-width="1.5" opacity="0.45"/>
+                <!-- Gold Braided Edge Left -->
+                <path d="M225 0C205 45 145 92 52 106" stroke="url(#goldTrim)" stroke-width="2.5"/>
+
+                <!-- Right Curtain Drape -->
+                <path d="M440 0H215C235 45 295 92 388 106C415 110 428 135 440 160V0Z" fill="url(#silkRight)"/>
+                <!-- Silk Fold Shadows Right -->
+                <path d="M405 0C410 42 422 75 440 98" stroke="#CBBBA0" stroke-width="1.5" opacity="0.55"/>
+                <path d="M355 0C368 48 395 82 428 104" stroke="#CBBBA0" stroke-width="1.5" opacity="0.5"/>
+                <path d="M295 0C315 45 355 78 402 98" stroke="#CBBBA0" stroke-width="1.5" opacity="0.45"/>
+                <!-- Gold Braided Edge Right -->
+                <path d="M215 0C235 45 295 92 388 106" stroke="url(#goldTrim)" stroke-width="2.5"/>
+
+                <!-- Left Tie-Back Tassel -->
+                <circle cx="48" cy="106" r="4.5" fill="#C5A059"/>
+                <path d="M48 110L43 134H53L48 110Z" fill="#C5A059"/>
+                <line x1="48" y1="110" x2="48" y2="136" stroke="#8C6A28" stroke-width="1"/>
+
+                <!-- Right Tie-Back Tassel -->
+                <circle cx="392" cy="106" r="4.5" fill="#C5A059"/>
+                <path d="M392 110L387 134H397L392 110Z" fill="#C5A059"/>
+                <line x1="392" y1="110" x2="392" y2="136" stroke="#8C6A28" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <!-- Center Couple Details -->
+        <div class="relative z-20 px-6 -mt-8 text-center">
+            <!-- Small Heart Accent -->
+            <div class="flex justify-center mb-2">
+                <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <p class="font-serif italic text-lg tracking-wide text-sage/90 mb-3">
+                We're getting married
+            </p>
+
+            <!-- Groom Name & Lineage -->
+            <h1 id="display-groom-name" class="font-script text-6xl text-sage leading-none mb-2 drop-shadow-sm">
+                Rahul
+            </h1>
+            <p id="display-groom-parents" class="font-serif text-xs uppercase tracking-[0.16em] text-sage/80 font-semibold">
+                Son of Mr. &amp; Mrs. Sujatha &amp; Suresh Biradar
+            </p>
+            
+            <!-- Ampersand -->
+            <div class="my-3 flex items-center justify-center gap-3">
+                <span class="h-[1px] w-10 bg-gold/60"></span>
+                <span class="font-script text-3xl text-gold-dark">&amp;</span>
+                <span class="h-[1px] w-10 bg-gold/60"></span>
+            </div>
+
+            <!-- Bride Name & Lineage -->
+            <h2 id="display-bride-name" class="font-script text-6xl text-sage leading-none mb-2 drop-shadow-sm">
+                Bhagya
+            </h2>
+            <p id="display-bride-parents" class="font-serif text-xs uppercase tracking-[0.16em] text-sage/80 font-semibold">
+                Daughter of Mr. &amp; Mrs. Mahananda &amp; Ravasaheb Biradar
+            </p>
+        </div>
+
+        <!-- Bottom Classical Stone Courtyard Fountain & Botanical Roses Illustration -->
+        <div class="w-full mt-4 relative z-10 select-none pointer-events-none">
+            <svg class="w-full h-auto block" viewBox="0 0 440 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="stoneGrad" x1="220" y1="70" x2="220" y2="205" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FAF6EE"/>
+                        <stop offset="55%" stop-color="#E5DAC6"/>
+                        <stop offset="100%" stop-color="#C8B99E"/>
+                    </linearGradient>
+                    <linearGradient id="waterGrad" x1="120" y1="155" x2="320" y2="175" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#8FB3B0"/>
+                        <stop offset="50%" stop-color="#B8D4D2"/>
+                        <stop offset="100%" stop-color="#7FA3A0"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Soft Architectural Arch Background -->
+                <path d="M55 215V105C55 45 128 12 220 12C312 12 385 45 385 105V215H55Z" fill="#EFE7D6" opacity="0.65"/>
+
+                <!-- Left & Right Cypress / Topiary Trees -->
+                <path d="M48 190C34 140 42 75 56 48C70 75 78 140 64 190H48Z" fill="#3B4D3B"/>
+                <path d="M376 190C362 140 370 75 384 48C398 75 406 140 392 190H376Z" fill="#3B4D3B"/>
+                <path d="M84 190C74 152 80 102 90 82C100 102 106 152 96 190H84Z" fill="#4E644E"/>
+                <path d="M344 190C334 152 340 102 350 82C360 102 366 152 356 190H344Z" fill="#4E644E"/>
+
+                <!-- Classical 3-Tier Stone Courtyard Fountain -->
+                <!-- Water Spray Streams -->
+                <path d="M220 62C210 48 198 54 194 74" stroke="#A6C7C5" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <path d="M220 62C230 48 242 54 246 74" stroke="#A6C7C5" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <path d="M188 106C175 118 168 134 166 152" stroke="#A6C7C5" stroke-width="1.4" stroke-dasharray="2 2"/>
+                <path d="M252 106C265 118 272 134 274 152" stroke="#A6C7C5" stroke-width="1.4" stroke-dasharray="2 2"/>
+
+                <!-- Top Finial & Upper Basin -->
+                <circle cx="220" cy="64" r="5" fill="url(#stoneGrad)" stroke="#B8A78A" stroke-width="1"/>
+                <path d="M192 84C192 94 204 98 220 98C236 98 248 94 248 84H192Z" fill="url(#stoneGrad)" stroke="#B8A78A" stroke-width="1"/>
+                <rect x="213" y="98" width="14" height="16" fill="url(#stoneGrad)" stroke="#B8A78A" stroke-width="1"/>
+
+                <!-- Middle Tier Basin -->
+                <path d="M174 114C174 127 194 133 220 133C246 133 266 127 266 114H174Z" fill="url(#stoneGrad)" stroke="#B8A78A" stroke-width="1"/>
+                <rect x="208" y="133" width="24" height="22" fill="url(#stoneGrad)" stroke="#B8A78A" stroke-width="1"/>
+
+                <!-- Main Courtyard Pool Basin -->
+                <ellipse cx="220" cy="158" rx="96" ry="13" fill="url(#waterGrad)" stroke="#B8A78A" stroke-width="1.5"/>
+                <path d="M122 158C122 178 164 190 220 190C276 190 318 178 318 158H122Z" fill="url(#stoneGrad)" stroke="#B8A78A" stroke-width="1.2"/>
+                <rect x="115" y="188" width="210" height="8" rx="2" fill="#D4C6AE"/>
+
+                <!-- Lush Greenery & Blush/White Rose Clusters Framing Base -->
+                <g>
+                    <!-- Left Shrubs & Roses -->
+                    <circle cx="42" cy="188" r="24" fill="#3B4D3B"/>
+                    <circle cx="75" cy="192" r="20" fill="#4E644E"/>
+                    <circle cx="105" cy="195" r="16" fill="#3B4D3B"/>
+                    <circle cx="52" cy="180" r="7" fill="#FAF5EC"/>
+                    <circle cx="66" cy="188" r="8" fill="#E8C7C1"/>
+                    <circle cx="88" cy="186" r="6.5" fill="#FAF5EC"/>
+                    <circle cx="34" cy="192" r="6" fill="#E8C7C1"/>
+
+                    <!-- Right Shrubs & Roses -->
+                    <circle cx="398" cy="188" r="24" fill="#3B4D3B"/>
+                    <circle cx="365" cy="192" r="20" fill="#4E644E"/>
+                    <circle cx="335" cy="195" r="16" fill="#3B4D3B"/>
+                    <circle cx="388" cy="180" r="7" fill="#FAF5EC"/>
+                    <circle cx="374" cy="188" r="8" fill="#E8C7C1"/>
+                    <circle cx="352" cy="186" r="6.5" fill="#FAF5EC"/>
+                    <circle cx="406" cy="192" r="6" fill="#E8C7C1"/>
+                </g>
+
+                <!-- Courtyard Stone Floor Line -->
+                <line x1="0" y1="204" x2="440" y2="204" stroke="#C5A059" stroke-width="1" opacity="0.6"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. WELCOME MESSAGE SECTION                                            -->
+    <!-- ===================================================================== -->
+    <section class="reveal-section px-8 py-12 text-center relative">
+        <!-- Ornamental Top Divider -->
+        <div class="flex items-center justify-center gap-3 mb-6">
+            <div class="h-[1px] w-16 bg-gradient-to-r from-transparent to-gold"></div>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+            </svg>
+            <div class="h-[1px] w-16 bg-gradient-to-l from-transparent to-gold"></div>
+        </div>
+
+        <p id="display-welcome-msg" class="font-serif italic text-xl leading-relaxed text-sage/90 max-w-xs mx-auto">
+            "We are honored to welcome you to the Wedding Ceremony of <span class="font-semibold text-sage">Rahul &amp; Bhagya</span> as they begin their journey together in faith and love. We thank you for being part of this blessed occasion."
+        </p>
+
+        <!-- Ornamental Bottom Divider -->
+        <div class="flex items-center justify-center gap-3 mt-7">
+            <div class="h-[1px] w-16 bg-gradient-to-r from-transparent to-gold"></div>
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <div class="h-[1px] w-16 bg-gradient-to-l from-transparent to-gold"></div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE "SCRATCH TO REVEAL" DATE CARD                          -->
+    <!-- ===================================================================== -->
+    <section class="reveal-section px-6 py-10 text-center bg-cream-light/70 border-y border-gold/25 relative overflow-hidden">
+        <!-- Confetti Burst Canvas Overlay -->
+        <canvas id="confetti-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+        <h3 class="font-script text-4xl text-sage mb-1">Scratch to Reveal</h3>
+        <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-dark mb-6">
+            Swipe across the heart with your finger
+        </p>
+
+        <!-- Heart Scratch Card Container -->
+        <div class="relative w-[260px] h-[240px] mx-auto flex items-center justify-center select-none">
+            
+            <!-- Revealed Layer Underneath (Heart Outline + Date) -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                <!-- Delicate SVG Heart Frame -->
+                <svg class="absolute inset-0 w-full h-full text-gold/70" viewBox="0 0 260 240" fill="none">
+                    <path d="M130 222C130 222 22 152 22 80C22 44 50 18 84 18C105 18 122 29 130 44C138 29 155 18 176 18C210 18 238 44 238 80C238 152 130 222 130 222Z" stroke="currentColor" stroke-width="1.5" fill="#FCFBF8"/>
+                </svg>
+
+                <div class="relative z-10 text-center mt-2">
+                    <span class="block font-serif italic text-sm text-sage/75 mb-1">You're Invited</span>
+                    <p id="display-wedding-date" class="font-serif font-bold text-xl text-sage tracking-wide">
+                        December 19, 2026
+                    </p>
+                    <p id="display-wedding-day" class="font-sans text-[11px] uppercase tracking-[0.18em] text-gold-dark mt-1 font-medium">
+                        Saturday • 9:10 AM
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive HTML5 Scratch Canvas -->
+            <canvas id="scratch-canvas" width="260" height="240" class="relative z-10 w-[260px] h-[240px]"></canvas>
+        </div>
+
+        <!-- Save the Date (.ics) Download Button -->
+        <div class="mt-6">
+            <button id="save-date-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sage text-cream text-xs font-medium uppercase tracking-[0.16em] shadow-md hover:bg-sage-dark active:scale-95 transition-all border border-gold/40">
+                <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>Save the Date</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. PHOTO CAROUSEL & LIVE COUNTDOWN                                    -->
+    <!-- ===================================================================== -->
+    <section class="reveal-section py-10">
+        <!-- Editorial Gallery Carousel -->
+        <div class="px-6 mb-3 flex items-center justify-between">
+            <span class="font-serif italic text-lg text-sage">Our Moments</span>
+            <span class="font-sans text-[10px] uppercase tracking-widest text-sage/60">Swipe &rarr;</span>
+        </div>
+
+        <div id="photo-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 px-6 pb-4">
+            <!-- Card 1: Editorial Floral Archway Illustration -->
+            <div class="snap-center shrink-0 w-[82%] h-64 rounded-2xl overflow-hidden shadow-md border border-gold/30 relative bg-[#E8DFCE]">
+                <svg class="w-full h-full object-cover" viewBox="0 0 320 260" fill="none">
+                    <rect width="320" height="260" fill="#EAE0CE"/>
+                    <path d="M60 260V115C60 60 105 25 160 25C215 25 260 60 260 115V260H60Z" fill="#F8F4EC" stroke="#C5A059" stroke-width="1.5"/>
+                    <!-- Botanical Floral Garland on Arch -->
+                    <circle cx="80" cy="85" r="24" fill="#3B4D3B" opacity="0.85"/>
+                    <circle cx="105" cy="52" r="20" fill="#5A705A" opacity="0.85"/>
+                    <circle cx="240" cy="85" r="24" fill="#3B4D3B" opacity="0.85"/>
+                    <circle cx="215" cy="52" r="20" fill="#5A705A" opacity="0.85"/>
+                    <circle cx="88" cy="78" r="9" fill="#FAF5EC"/>
+                    <circle cx="104" cy="60" r="8" fill="#E6C3BC"/>
+                    <circle cx="232" cy="78" r="9" fill="#FAF5EC"/>
+                    <circle cx="216" cy="60" r="8" fill="#E6C3BC"/>
+                    <!-- Romantic Silhouette / Rings Emblem -->
+                    <circle cx="152" cy="145" r="18" stroke="#C5A059" stroke-width="2"/>
+                    <circle cx="168" cy="145" r="18" stroke="#C5A059" stroke-width="2"/>
+                    <text x="160" y="205" text-anchor="middle" fill="#3B4D3B" font-family="'Great Vibes', cursive" font-size="26">Forever Begins</text>
+                </svg>
+            </div>
+
+            <!-- Card 2: Reception Candlelight & Florals -->
+            <div class="snap-center shrink-0 w-[82%] h-64 rounded-2xl overflow-hidden shadow-md border border-gold/30 relative bg-[#3B4D3B]">
+                <svg class="w-full h-full object-cover" viewBox="0 0 320 260" fill="none">
+                    <rect width="320" height="260" fill="#344534"/>
+                    <rect x="16" y="16" width="288" height="228" rx="12" stroke="#C5A059" stroke-width="1" stroke-opacity="0.6"/>
+                    <!-- Botanical Wreath -->
+                    <circle cx="160" cy="120" r="62" stroke="#8FA68F" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <circle cx="160" cy="120" r="54" stroke="#C5A059" stroke-width="0.8"/>
+                    <text x="160" y="116" text-anchor="middle" fill="#F7F3EB" font-family="'Cormorant Garamond', serif" font-size="16" letter-spacing="3">TWO SOULS</text>
+                    <text x="160" y="138" text-anchor="middle" fill="#DFC48C" font-family="'Great Vibes', cursive" font-size="28">One Heart</text>
+                    <text x="160" y="212" text-anchor="middle" fill="#E5DAC6" font-family="'Montserrat', sans-serif" font-size="9" letter-spacing="3">CHAPTER ONE</text>
+                </svg>
+            </div>
+
+            <!-- Card 3: Garden Pavilion -->
+            <div class="snap-center shrink-0 w-[82%] h-64 rounded-2xl overflow-hidden shadow-md border border-gold/30 relative bg-[#EFE7D6]">
+                <svg class="w-full h-full object-cover" viewBox="0 0 320 260" fill="none">
+                    <rect width="320" height="260" fill="#F2ECE0"/>
+                    <circle cx="160" cy="130" r="85" fill="#E4DAC7"/>
+                    <path d="M110 175C130 130 190 130 210 175" stroke="#3B4D3B" stroke-width="2"/>
+                    <circle cx="160" cy="110" r="14" fill="#C5A059" opacity="0.25"/>
+                    <text x="160" y="115" text-anchor="middle" fill="#3B4D3B" font-family="'Cormorant Garamond', serif" font-size="18" font-weight="600">EST. 2026</text>
+                    <text x="160" y="155" text-anchor="middle" fill="#3B4D3B" font-family="'Great Vibes', cursive" font-size="28">Written in the Stars</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Carousel Dots -->
+        <div id="carousel-dots" class="flex justify-center gap-2 mt-1">
+            <span class="w-5 h-2 rounded-full bg-sage transition-all"></span>
+            <span class="w-2 h-2 rounded-full bg-sage/30 transition-all"></span>
+            <span class="w-2 h-2 rounded-full bg-sage/30 transition-all"></span>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="mt-10 px-6 text-center">
+            <h3 class="font-script text-4xl text-sage mb-5">Counting Down to Forever</h3>
+            
+            <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+                <div class="bg-cream-light border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+                    <span id="cd-days" class="block font-serif text-2xl font-bold text-sage">00</span>
+                    <span class="block font-sans text-[9px] uppercase tracking-widest text-gold-dark mt-0.5">Days</span>
+                </div>
+                <div class="bg-cream-light border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+                    <span id="cd-hours" class="block font-serif text-2xl font-bold text-sage">00</span>
+                    <span class="block font-sans text-[9px] uppercase tracking-widest text-gold-dark mt-0.5">Hours</span>
+                </div>
+                <div class="bg-cream-light border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+                    <span id="cd-minutes" class="block font-serif text-2xl font-bold text-sage">00</span>
+                    <span class="block font-sans text-[9px] uppercase tracking-widest text-gold-dark mt-0.5">Minutes</span>
+                </div>
+                <div class="bg-cream-light border border-gold/40 rounded-xl py-3 px-1 shadow-sm">
+                    <span id="cd-seconds" class="block font-serif text-2xl font-bold text-sage">00</span>
+                    <span class="block font-sans text-[9px] uppercase tracking-widest text-gold-dark mt-0.5">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. EVENTS & PROGRAM TIMELINE                                          -->
+    <!-- ===================================================================== -->
+    <section class="reveal-section px-6 py-10 bg-cream-light/60 border-t border-gold/25">
+        <!-- Pre-Wedding Events -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sage-tint text-sage mb-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636"/>
+                </svg>
+            </div>
+            <h3 class="font-script text-4xl text-sage">Wedding Events</h3>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 text-center mb-10">
+            <div class="p-4 rounded-2xl bg-cream border border-gold/30 shadow-sm">
+                <h4 class="font-serif font-bold text-lg text-sage">Engagement</h4>
+                <p class="font-sans text-[11px] text-gold-dark font-medium mt-1">Dec 18 • 7:00 PM</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream border border-gold/30 shadow-sm">
+                <h4 class="font-serif font-bold text-lg text-sage">Reception</h4>
+                <p class="font-sans text-[11px] text-gold-dark font-medium mt-1">Dec 19 • 12:20 PM</p>
+            </div>
+        </div>
+
+        <!-- Main Wedding Day Program Timeline -->
+        <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sage-tint text-sage mb-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 7 12 12 15 15"/>
+                </svg>
+            </div>
+            <h3 class="font-script text-4xl text-sage">Program Timeline</h3>
+        </div>
+
+        <div class="relative pl-6 ml-4 border-l border-gold/50 space-y-6">
+            <!-- Timeline Item 1 -->
+            <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-sage border-2 border-cream"></span>
+                <h4 class="font-serif font-bold text-lg text-sage leading-tight">Guest Arrival &amp; Welcome</h4>
+                <p class="font-sans text-xs text-gold-dark font-medium mt-0.5">8:30 AM</p>
+                <p class="font-serif italic text-sm text-sage/75">Refreshing botanical welcome drinks</p>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold border-2 border-cream"></span>
+                <h4 class="font-serif font-bold text-lg text-sage leading-tight">Wedding Ceremony (Muhurtham)</h4>
+                <p class="font-sans text-xs text-gold-dark font-medium mt-0.5">9:10 AM</p>
+                <p class="font-serif italic text-sm text-sage/75">Your presence &amp; blessings mean the world to us</p>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-sage border-2 border-cream"></span>
+                <h4 class="font-serif font-bold text-lg text-sage leading-tight">Grand Reception &amp; Lunch</h4>
+                <p class="font-sans text-xs text-gold-dark font-medium mt-0.5">12:20 PM</p>
+                <p class="font-serif italic text-sm text-sage/75">An afternoon of celebration, music &amp; feast</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. VENUE & DIRECT MAP CARD                                            -->
+    <!-- ===================================================================== -->
+    <section class="reveal-section px-6 py-10 text-center">
+        <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sage-tint text-sage mb-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.418 0-8-5.373-8-10a8 8 0 1116 0c0 4.627-3.582 10-8 10z"/>
+                <circle cx="12" cy="11" r="3"/>
+            </svg>
+        </div>
+        <h3 class="font-script text-4xl text-sage mb-2">Venue</h3>
+        <h4 id="display-venue-name" class="font-serif font-bold text-xl text-sage">Shivasharane Hemaraddy Mallamma Kalyan Matapa</h4>
+        <p id="display-venue-address" class="font-sans text-xs text-sage/75 mt-1 mb-5">Basavana Bagewadi Road, Vijayapura, Karnataka</p>
+
+        <!-- Stylized Architectural Map Preview Card -->
+        <div class="rounded-2xl overflow-hidden border border-gold/40 shadow-md bg-[#EAE5D9] relative">
+            <a id="maps-card-link" href="https://www.google.com/maps/search/?api=1&query=Shivasharane+Hemareddy+Mallama+Kalyan+Mantapa+Basavana+Bagewadi+Road+Vijayapura" target="_blank" rel="noopener noreferrer" class="block">
+                <svg class="w-full h-44 block" viewBox="0 0 380 180" fill="none">
+                    <rect width="380" height="180" fill="#E8E3D5"/>
+                    <!-- Park Green Zones -->
+                    <path d="M0 0H120V75H0V0Z" fill="#D5DFD2"/>
+                    <path d="M250 105H380V180H250V105Z" fill="#D5DFD2"/>
+                    <!-- Stylized Roads -->
+                    <path d="M0 90H380" stroke="#FFFFFF" stroke-width="10"/>
+                    <path d="M190 0V180" stroke="#FFFFFF" stroke-width="10"/>
+                    <path d="M60 0L310 180" stroke="#FFFFFF" stroke-width="6"/>
+                    <!-- Subtle Street Labels -->
+                    <text x="95" y="86" fill="#7C857A" font-family="Montserrat" font-size="7" letter-spacing="1.5">BASAVANA BAGEWADI RD</text>
+                    <text x="200" y="45" fill="#7C857A" font-family="Montserrat" font-size="7" letter-spacing="1.5" transform="rotate(90 200 45)">VIJAYAPURA</text>
+                    <!-- Animated Pulsing Pin -->
+                    <circle cx="190" cy="90" r="22" fill="#3B4D3B" fill-opacity="0.15"/>
+                    <path d="M190 64C180.6 64 173 71.6 173 81C173 93.75 190 112 190 112C190 112 207 93.75 207 81C207 71.6 199.4 64 190 64Z" fill="#3B4D3B" stroke="#C5A059" stroke-width="2"/>
+                    <circle cx="190" cy="81" r="5" fill="#F7F3EB"/>
+                </svg>
+            </a>
+
+            <div class="p-3 bg-cream-light flex items-center justify-between gap-2 border-t border-gold/25">
+                <button id="copy-address-btn" type="button" class="px-3.5 py-2 rounded-full border border-sage/30 text-sage text-[11px] font-medium tracking-wider uppercase hover:bg-sage-tint transition-colors">
+                    Copy Address
+                </button>
+                <a id="maps-link" href="https://www.google.com/maps/search/?api=1&query=Shivasharane+Hemareddy+Mallama+Kalyan+Mantapa+Basavana+Bagewadi+Road+Vijayapura" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-sage text-cream text-[11px] font-medium tracking-wider uppercase hover:bg-sage-dark transition-colors">
+                    View on Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. CLOSING FOOTER                                                     -->
+    <!-- ===================================================================== -->
+    <footer class="py-10 px-6 text-center bg-sage text-cream border-t border-gold/40">
+        <p class="font-sans text-[10px] uppercase tracking-[0.25em] text-gold-light mb-2">
+            With Love &amp; Blessings
+        </p>
+        <h3 id="footer-monogram" class="font-script text-4xl text-cream mb-2">Rahul &amp; Bhagya</h3>
+        <p class="font-serif italic text-sm text-cream/80">
+            Biradar Families Cordially Invite You
+        </p>
+    </footer>
+
+</div>
+
+<!-- ===================================================================== -->
+<!-- CUSTOM NOTIFICATION TOAST (Replaces alert())                          -->
+<!-- ===================================================================== -->
+<div id="toast-banner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-sage-dark text-cream text-xs font-medium tracking-wide shadow-xl border border-gold/60 opacity-0 pointer-events-none transition-all duration-300">
+    Notification message
+</div>
+
+<!-- ===================================================================== -->
+<!-- JAVASCRIPT LOGIC                                                      -->
+<!-- ===================================================================== -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Helper: Custom Toast Notification ---
+        const toastEl = document.getElementById('toast-banner');
+        let toastTimeout;
+        function showToast(msg) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.remove('opacity-0', 'pointer-events-none');
+            toastEl.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('opacity-100');
+                toastEl.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // --- 1. MP3 Song Player ("rang-lageya.mp3") with Seamless Synth Fallback ---
+        const weddingAudioEl = document.getElementById('wedding-song');
+        let usingMp3 = false;
+        let audioCtx = null;
+        let masterGain = null;
+        let isPlayingAmbient = false;
+        let stepTimer = null;
+        let stepIndex = 0;
+        const audioBtn = document.getElementById('audio-toggle-btn');
+        const iconOff = document.getElementById('icon-sound-off');
+        const iconOn = document.getElementById('icon-sound-on');
+
+        // Frequencies (D Major / B Minor romantic ballad scale for fallback)
+        const notes = {
+            D3: 146.83, E3: 164.81, Fs3: 185.00, G3: 196.00, A3: 220.00, B3: 246.94,
+            Cs4: 277.18, D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
+            Cs5: 554.37, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.00
+        };
+
+        // 32-step 8th-note romantic fingerstyle guitar arpeggio + expressive piano/bell melody
+        // Chord Progression: | Dmaj7 | Bm7 | Gmaj7 | Asus4 - A |
+        const balladSequence = [
+            // Bar 1: Dmaj7 (D3 - A3 - Fs4 - Cs5)
+            { g: notes.D3,  m: notes.Fs5, dur: 1.35 },
+            { g: notes.A3,  m: null,      dur: 0 },
+            { g: notes.Fs4, m: notes.E5,  dur: 0.75 },
+            { g: notes.A3,  m: notes.D5,  dur: 0.75 },
+            { g: notes.Cs5, m: notes.Cs5, dur: 1.15 },
+            { g: notes.Fs4, m: null,      dur: 0 },
+            { g: notes.A3,  m: notes.A4,  dur: 0.95 },
+            { g: notes.Fs4, m: null,      dur: 0 },
+
+            // Bar 2: Bm7 (B3 - Fs4 - A4 - D5)
+            { g: notes.B3,  m: notes.D5,  dur: 1.35 },
+            { g: notes.Fs4, m: null,      dur: 0 },
+            { g: notes.A4,  m: notes.Cs5, dur: 0.75 },
+            { g: notes.Fs4, m: notes.B4,  dur: 0.75 },
+            { g: notes.D5,  m: notes.A4,  dur: 1.25 },
+            { g: notes.A4,  m: null,      dur: 0 },
+            { g: notes.Fs4, m: notes.Fs4, dur: 0.95 },
+            { g: notes.A4,  m: null,      dur: 0 },
+
+            // Bar 3: Gmaj7 (G3 - D4 - Fs4 - B4)
+            { g: notes.G3,  m: notes.B4,  dur: 1.35 },
+            { g: notes.D4,  m: null,      dur: 0 },
+            { g: notes.Fs4, m: notes.A4,  dur: 0.75 },
+            { g: notes.D4,  m: notes.G4,  dur: 0.75 },
+            { g: notes.B4,  m: notes.Fs4, dur: 1.25 },
+            { g: notes.Fs4, m: null,      dur: 0 },
+            { g: notes.D4,  m: notes.G4,  dur: 0.85 },
+            { g: notes.Fs4, m: notes.A4,  dur: 0.85 },
+
+            // Bar 4: Asus4 -> A (A3 - E4 - A4 - D5 -> Cs5)
+            { g: notes.A3,  m: notes.A4,  dur: 1.35 },
+            { g: notes.E4,  m: null,      dur: 0 },
+            { g: notes.A4,  m: notes.B4,  dur: 0.75 },
+            { g: notes.D5,  m: notes.Cs5, dur: 0.75 },
+            { g: notes.A3,  m: notes.D5,  dur: 1.25 },
+            { g: notes.E4,  m: null,      dur: 0 },
+            { g: notes.Cs5, m: notes.E5,  dur: 1.15 },
+            { g: notes.A4,  m: null,      dur: 0 }
+        ];
+
+        function initAudioEngine() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.9, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Warm Acoustic Nylon/Steel Guitar Fingerstyle Pluck
+        function playAcousticGuitarPluck(freq, duration = 1.9) {
+            try {
+                initAudioEngine();
+                const now = audioCtx.currentTime;
+
+                const osc = audioCtx.createOscillator();
+                const overtone = audioCtx.createOscillator();
+                const bodyFilter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                overtone.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                overtone.frequency.setValueAtTime(freq * 2, now);
+
+                // Warm wooden acoustic body resonance & string brightness roll-off
+                bodyFilter.type = 'lowpass';
+                bodyFilter.frequency.setValueAtTime(1650, now);
+                bodyFilter.frequency.exponentialRampToValueAtTime(360, now + duration);
+                bodyFilter.Q.setValueAtTime(1.4, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.052, now + 0.018);
+                gain.gain.exponentialRampToValueAtTime(0.018, now + 0.35);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(bodyFilter);
+                overtone.connect(bodyFilter);
+                bodyFilter.connect(gain);
+                gain.connect(masterGain);
+
+                osc.start(now);
+                overtone.start(now);
+                osc.stop(now + duration + 0.05);
+                overtone.stop(now + duration + 0.05);
+            } catch (e) {}
+        }
+
+        // Soft Romantic Piano / Warm Bell Melody Note
+        function playRomanticPianoNote(freq, duration = 1.3) {
+            try {
+                initAudioEngine();
+                const now = audioCtx.currentTime;
+
+                const fundamental = audioCtx.createOscillator();
+                const shimmer = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                fundamental.type = 'sine';
+                shimmer.type = 'triangle';
+                fundamental.frequency.setValueAtTime(freq, now);
+                shimmer.frequency.setValueAtTime(freq * 1.001, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1900, now);
+                filter.frequency.exponentialRampToValueAtTime(520, now + duration);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.038, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.015, now + duration * 0.45);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                fundamental.connect(filter);
+                shimmer.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+
+                fundamental.start(now);
+                shimmer.start(now);
+                fundamental.stop(now + duration + 0.05);
+                shimmer.stop(now + duration + 0.05);
+            } catch (e) {}
+        }
+
+        function playNextBalladStep() {
+            if (!isPlayingAmbient || usingMp3) return;
+            const step = balladSequence[stepIndex];
+
+            playAcousticGuitarPluck(step.g, 1.95);
+            if (step.m) {
+                playRomanticPianoNote(step.m, step.dur);
+            }
+
+            stepIndex = (stepIndex + 1) % balladSequence.length;
+            stepTimer = setTimeout(playNextBalladStep, 310);
+        }
+
+        function startFallbackSynth() {
+            initAudioEngine();
+            playNextBalladStep();
+        }
+
+        function startAmbientMusic() {
+            if (isPlayingAmbient) return;
+            isPlayingAmbient = true;
+            if (iconOff) iconOff.classList.add('hidden');
+            if (iconOn) iconOn.classList.remove('hidden');
+
+            // Attempt to play "rang-lageya.mp3" first; seamlessly fall back to synth if MP3 isn't uploaded yet
+            if (weddingAudioEl && !weddingAudioEl.error) {
+                weddingAudioEl.volume = 0.85;
+                const playPromise = weddingAudioEl.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        usingMp3 = true;
+                    }).catch(() => {
+                        usingMp3 = false;
+                        if (isPlayingAmbient) startFallbackSynth();
+                    });
+                } else {
+                    usingMp3 = true;
+                }
+            } else {
+                usingMp3 = false;
+                startFallbackSynth();
+            }
+        }
+
+        function stopAmbientMusic() {
+            isPlayingAmbient = false;
+            clearTimeout(stepTimer);
+            if (weddingAudioEl && !weddingAudioEl.paused) {
+                weddingAudioEl.pause();
+            }
+            if (iconOn) iconOn.classList.add('hidden');
+            if (iconOff) iconOff.classList.remove('hidden');
+        }
+
+        // If the MP3 file triggers a load error (e.g. before uploading rang-lageya.mp3), switch cleanly to synth
+        if (weddingAudioEl) {
+            weddingAudioEl.addEventListener('error', () => {
+                if (isPlayingAmbient && usingMp3) {
+                    usingMp3 = false;
+                    startFallbackSynth();
+                }
+            });
+        }
+
+        if (audioBtn) {
+            audioBtn.addEventListener('click', () => {
+                if (isPlayingAmbient) {
+                    stopAmbientMusic();
+                    showToast('Wedding music muted');
+                } else {
+                    startAmbientMusic();
+                    showToast(usingMp3 ? 'Playing "Rang Lageya"' : 'Playing wedding music');
+                }
+            });
+        }
+
+        // --- 2. Gatefold Cover Open Interaction ---
+        const gatefoldOverlay = document.getElementById('gatefold-overlay');
+        const openBtn = document.getElementById('open-invitation-btn');
+
+        if (openBtn && gatefoldOverlay) {
+            openBtn.addEventListener('click', () => {
+                gatefoldOverlay.classList.add('opened');
+                startAmbientMusic();
+                setTimeout(checkScrollReveal, 400);
+            });
+        }
+
+        // --- 3. Scroll Reveal Observer ---
+        const revealElements = document.querySelectorAll('.reveal-section');
+        function checkScrollReveal() {
+            const triggerBottom = window.innerHeight * 0.9;
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < triggerBottom) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkScrollReveal, { passive: true });
+        checkScrollReveal();
+
+        // --- 4. Interactive Heart-Shaped Scratch-to-Reveal Canvas ---
+        const canvas = document.getElementById('scratch-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            let isDrawing = false;
+            let isRevealed = false;
+
+            function drawHeartMaskAndGlitter() {
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.clearRect(0, 0, width, height);
+
+                // Clip to Heart Path
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(130, 222);
+                ctx.bezierCurveTo(130, 222, 22, 152, 22, 80);
+                ctx.bezierCurveTo(22, 44, 50, 18, 84, 18);
+                ctx.bezierCurveTo(105, 18, 122, 29, 130, 44);
+                ctx.bezierCurveTo(138, 29, 155, 18, 176, 18);
+                ctx.bezierCurveTo(210, 18, 238, 44, 238, 80);
+                ctx.bezierCurveTo(238, 152, 130, 222, 130, 222);
+                ctx.closePath();
+                ctx.clip();
+
+                // Base Sage Green Foil Gradient
+                const grad = ctx.createLinearGradient(0, 0, width, height);
+                grad.addColorStop(0, '#5D745D');
+                grad.addColorStop(0.5, '#3B4D3B');
+                grad.addColorStop(1, '#2B3A2B');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Shimmering Sage & Gold Glitter Specks
+                const colors = ['#8FA88F', '#C5A059', '#E6CFA0', '#708970', '#FFFFFF'];
+                for (let i = 0; i < 1400; i++) {
+                    const x = Math.random() * width;
+                    const y = Math.random() * height;
+                    const radius = Math.random() * 1.6 + 0.4;
+                    ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                    ctx.globalAlpha = Math.random() * 0.65 + 0.15;
+                    ctx.beginPath();
+                    ctx.arc(x, y, radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+                ctx.globalAlpha = 1;
+            }
+
+            drawHeartMaskAndGlitter();
+
+            function getPointerPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * (canvas.width / rect.width),
+                    y: (clientY - rect.top) * (canvas.height / rect.height)
+                };
+            }
+
+            function scratchAt(x, y) {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function checkScratchPercentage() {
+                if (isRevealed) return;
+                const imageData = ctx.getImageData(0, 0, width, height);
+                const pixels = imageData.data;
+                let transparentPixels = 0;
+                for (let i = 3; i < pixels.length; i += 64) {
+                    if (pixels[i] === 0) transparentPixels++;
+                }
+                const totalSampled = pixels.length / 64;
+                if (transparentPixels / totalSampled > 0.68) {
+                    isRevealed = true;
+                    canvas.style.transition = 'opacity 0.7s ease';
+                    canvas.style.opacity = '0';
+                    setTimeout(() => { canvas.style.pointerEvents = 'none'; }, 700);
+                    triggerGoldConfetti();
+                    playRomanticPianoNote(notes.Fs5, 1.8);
+                }
+            }
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const pos = getPointerPos(e);
+                scratchAt(pos.x, pos.y);
+            });
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                const pos = getPointerPos(e);
+                scratchAt(pos.x, pos.y);
+            });
+            window.addEventListener('mouseup', () => {
+                if (isDrawing) {
+                    isDrawing = false;
+                    checkScratchPercentage();
+                }
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                const pos = getPointerPos(e);
+                scratchAt(pos.x, pos.y);
+            }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                const pos = getPointerPos(e);
+                scratchAt(pos.x, pos.y);
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => {
+                if (isDrawing) {
+                    isDrawing = false;
+                    checkScratchPercentage();
+                }
+            });
+        }
+
+        // Gold Confetti Burst on Scratch Reveal
+        function triggerGoldConfetti() {
+            const cCanvas = document.getElementById('confetti-canvas');
+            if (!cCanvas) return;
+            const cCtx = cCanvas.getContext('2d');
+            cCanvas.width = cCanvas.offsetWidth;
+            cCanvas.height = cCanvas.offsetHeight;
+
+            const particles = [];
+            const confettiColors = ['#C5A059', '#E6CFA0', '#3B4D3B', '#8FA88F', '#D4AF37'];
+
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: cCanvas.width / 2,
+                    y: cCanvas.height / 2,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: (Math.random() - 0.7) * 9,
+                    size: Math.random() * 5 + 3,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function animateConfetti() {
+                cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+                let active = false;
+                particles.forEach(p => {
+                    if (p.alpha <= 0) return;
+                    active = true;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.18;
+                    p.alpha -= 0.014;
+                    cCtx.save();
+                    cCtx.globalAlpha = Math.max(0, p.alpha);
+                    cCtx.translate(p.x, p.y);
+                    cCtx.rotate((p.rotation * Math.PI) / 180);
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    cCtx.restore();
+                });
+                if (active) requestAnimationFrame(animateConfetti);
+            }
+            animateConfetti();
+        }
+
+        // --- 5. Save the Date (.ics Calendar File Download — Aligned to Dec 19, 2026 at 9:10 AM) ---
+        const saveDateBtn = document.getElementById('save-date-btn');
+        if (saveDateBtn) {
+            saveDateBtn.addEventListener('click', () => {
+                const groom = document.getElementById('display-groom-name').textContent.trim();
+                const bride = document.getElementById('display-bride-name').textContent.trim();
+                const venue = document.getElementById('display-venue-name').textContent.trim();
+                const address = document.getElementById('display-venue-address').textContent.trim();
+
+                const icsContent = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Luxury Digital Wedding Invitation//EN',
+                    'BEGIN:VEVENT',
+                    'DTSTART:20261219T091000',
+                    'DTEND:20261219T143000',
+                    `SUMMARY:Wedding Celebration of ${groom} & ${bride}`,
+                    `LOCATION:${venue}, ${address}`,
+                    `DESCRIPTION:We are honored to welcome you to the wedding ceremony of ${groom} & ${bride}.`,
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', `${groom}-and-${bride}-Wedding.ics`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('Calendar invite (.ics) downloaded!');
+            });
+        }
+
+        // --- 6. Photo Carousel Dot Indicator Sync ---
+        const carousel = document.getElementById('photo-carousel');
+        const dots = document.querySelectorAll('#carousel-dots span');
+        if (carousel && dots.length) {
+            carousel.addEventListener('scroll', () => {
+                const scrollLeft = carousel.scrollLeft;
+                const itemWidth = carousel.offsetWidth * 0.82;
+                const activeIndex = Math.min(dots.length - 1, Math.round(scrollLeft / itemWidth));
+                dots.forEach((dot, idx) => {
+                    if (idx === activeIndex) {
+                        dot.classList.remove('bg-sage/30', 'w-2');
+                        dot.classList.add('bg-sage', 'w-5');
+                    } else {
+                        dot.classList.remove('bg-sage', 'w-5');
+                        dot.classList.add('bg-sage/30', 'w-2');
+                    }
+                });
+            }, { passive: true });
+        }
+
+        // --- 7. Live Countdown Timer (Aligned to December 19, 2026 at 09:10:00) ---
+        let targetDate = new Date('2026-12-19T09:10:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            let diff = targetDate - now;
+            if (diff < 0) diff = 0;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+
+            if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --- 8. Direct One-Tap Copy Venue Address Handler ---
+        const fullVenueAddress = 'Shivasharane Hemaraddy Mallamma Kalyan Matapa, Basavana Bagewadi Road, Vijayapura, Karnataka';
+        const copyAddressBtn = document.getElementById('copy-address-btn');
+
+        function copyTextSafe(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        if (copyAddressBtn) {
+            copyAddressBtn.addEventListener('click', () => {
+                copyTextSafe(fullVenueAddress, 'Venue address copied!');
+            });
+        }
+    });
+</script>
+</body>
+</html>
